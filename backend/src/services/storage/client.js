@@ -4,7 +4,7 @@ import { S3Client } from "@aws-sdk/client-s3";
 
 export const S3_BUCKET = process.env.S3_BUCKET;
 
-export const s3Client = new S3Client({
+export const s3 = new S3Client({
   region: process.env.S3_DEFAULT_REGION,
   endpoint: process.env.S3_ENDPOINT_URL, // floci-aws s3 endpoint
   forcePathStyle: true, // use Bucket path-style endpoint(rather Bucket virtual hosted-style endpoint)

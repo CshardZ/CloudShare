@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import demoRoutes from "./routes/demo.routes.js"
-import { db } from "./db/connection.js";
+import { db } from "./db/client.js";
 
 
 const app = express();

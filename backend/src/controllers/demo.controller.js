@@ -1,5 +1,5 @@
 import { HeadBucketCommand, CreateBucketCommand, PutObjectCommand } from "@aws-sdk/client-s3"
-import { s3Client } from "../services/storage/s3.client.js"
+import { s3 } from "../services/storage/client.js"
 
 
 async function demoS3Upload(req, res) {
@@ -16,17 +16,17 @@ async function demoS3Upload(req, res) {
 
   // Check or create bucket
   try {
-    await s3Client.send(new HeadBucketCommand({ Bucket: bucket }));
+    await s3.send(new HeadBucketCommand({ Bucket: bucket }));
   } catch (err) {
     if (err.$metadata?.httpStatusCode === 404) {
-      await s3Client.send(new CreateBucketCommand({ Bucket: bucket }));
+      await s3.send(new CreateBucketCommand({ Bucket: bucket }));
     } else throw err;
   }
 
   console.log("[S3] Bucket exists!");
   console.log("[S3] Uploading:", req.file.originalname);
 
-  await s3Client.send(
+  await s3.send(
     new PutObjectCommand({
       Bucket: bucket,
       Key: req.file.originalname, // will overwrite existing object key
