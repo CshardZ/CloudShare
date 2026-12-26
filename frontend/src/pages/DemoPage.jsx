@@ -3,7 +3,7 @@ export default function HomePage() {
     e.preventDefault();
     const formData = new FormData(e.target);
 
-    fetch("http://localhost:8000/api/demo/s3-upload", { // upload to s3 object storage
+    fetch("http://localhost:8000/api/files/upload", { // upload to s3 object storage
       method: "POST",
       body: formData,
     })

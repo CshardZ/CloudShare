@@ -3,8 +3,8 @@ import { defineConfig } from "drizzle-kit";
 
 
 export default defineConfig({
-  schema: "./src/db/schema.js",
-  out: "./src/db/migrations",
+  schema: "./src/database/schema.js",
+  out: "./src/database/migrations",
   dialect: "postgresql",
 
   dbCredentials: {

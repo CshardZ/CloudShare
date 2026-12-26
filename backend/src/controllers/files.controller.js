@@ -2,7 +2,7 @@ import { HeadBucketCommand, CreateBucketCommand, PutObjectCommand } from "@aws-s
 import { s3 } from "../services/storage/client.js"
 
 
-async function demoS3Upload(req, res) {
+async function uploadSingleFile(req, res) {
   console.log("[S3] Upload request received");
 
   if (!req.file) {
@@ -46,5 +46,5 @@ async function demoS3Upload(req, res) {
 
 
 export {
-  demoS3Upload,
+  uploadSingleFile,
 };
