@@ -1,30 +1,50 @@
+import { useEffect, useState } from "react";
+
+const API_BASE = "http://localhost:8000/api/files";
+
 export default function HomePage() {
+  const [files, setFiles] = useState([]);
+
+  async function fetchFiles() {
+    const res = await fetch(`${API_BASE}/list/`);
+    const data = await res.json();
+    setFiles(Array.isArray(data) ? data : data.files || []);
+  }
+
+  useEffect(() => {
+    fetchFiles();
+  }, []);
+
   async function handleSubmit(e) {
     e.preventDefault();
     const formData = new FormData(e.target);
 
-    fetch("http://localhost:8000/api/files/upload", { // upload to s3 object storage
+    await fetch(`${API_BASE}/upload`, {
       method: "POST",
       body: formData,
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data.message);
-        alert("Upload complete", data);
-      })
-      .catch((err) => {
-        console.error("Upload failed:", err);
-      });
+    });
+
+    e.target.reset();
+    fetchFiles();
   }
 
   return (
-    <>
+    <main>
       <h1>Home Page</h1>
-      <h3>Choose and upload a file!</h3>
+
       <form onSubmit={handleSubmit}>
-        <input className="appearance-auto" type="file" name="uploaded_file" id="uploaded_file" />
+        <input type="file" name="uploaded_file" />
         <button type="submit">Upload</button>
       </form>
-    </>
+
+      <h2>Uploaded Files</h2>
+      <ul>
+        {files.map((file, i) => (
+          <li key={file.id || file.object_key || i}>
+            {file.original_name || file.filename || file.object_key}
+          </li>
+        ))}
+      </ul>
+    </main>
   );
 }

@@ -1,6 +1,10 @@
-import { HeadBucketCommand, CreateBucketCommand, PutObjectCommand } from "@aws-sdk/client-s3"
-import { s3 } from "../services/storage/client.js"
-
+import {
+  HeadBucketCommand,
+  CreateBucketCommand,
+  PutObjectCommand,
+  ListObjectsV2Command,
+} from "@aws-sdk/client-s3";
+import { s3 } from "../services/storage/client.js";
 
 async function uploadSingleFile(req, res) {
   console.log("[S3] Upload request received");
@@ -39,12 +43,34 @@ async function uploadSingleFile(req, res) {
 
   return res.json({
     status: "success",
-    message: "file uploaded to s3 storage bucket successfully"
+    message: "file uploaded to s3 storage bucket successfully",
   });
 }
 
+async function listAllFiles(req, res) {
+  const bucket = process.env.S3_BUCKET;
 
+  try {
+    const response = await s3.send(
+      new ListObjectsV2Command({
+        Bucket: bucket,
+      })
+    );
 
-export {
-  uploadSingleFile,
-};
+    const files = (response.Contents || []).map((item) => ({
+      object_key: item.Key,
+      size_bytes: item.Size,
+      last_modified: item.LastModified,
+    }));
+
+    return res.json({ files });
+  } catch (err) {
+    if (err.$metadata?.httpStatusCode === 404) {
+      return res.json({ files: [] });
+    }
+    console.error("[S3] List failed:", err);
+    return res.status(500).json({ message: "Failed to list files from S3" });
+  }
+}
+
+export { uploadSingleFile, listAllFiles };

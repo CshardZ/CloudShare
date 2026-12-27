@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import demoRoutes from "./routes/files.routes.js"
+import fileRoutes from "./routes/files.routes.js"
 import { db } from "./database/client.js";
 
 
@@ -26,7 +26,7 @@ app.get("/db-health", async (req, res) => {
 
 
 // API endpoint routes
-app.use("/api/files", demoRoutes);
+app.use("/api/files", fileRoutes);
 
 
 export default app;
