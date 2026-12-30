@@ -6,7 +6,7 @@ import {
 } from "@aws-sdk/client-s3";
 import { s3 } from "../services/storage/client.js";
 
-async function uploadSingleFile(req, res) {
+async function uploadFiles(req, res) {
   console.log("[S3] Upload request received");
 
   if (!req.file) {
@@ -47,7 +47,7 @@ async function uploadSingleFile(req, res) {
   });
 }
 
-async function listAllFiles(req, res) {
+async function listFiles(req, res) {
   const bucket = process.env.S3_BUCKET;
 
   try {
@@ -73,4 +73,4 @@ async function listAllFiles(req, res) {
   }
 }
 
-export { uploadSingleFile, listAllFiles };
+export { uploadFiles, listFiles };

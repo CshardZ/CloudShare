@@ -1,6 +1,6 @@
 import { Router } from "express";
 import multer from "multer";
-import { uploadSingleFile, listAllFiles } from "../controllers/files.controller.js";
+import { uploadFiles, listFiles } from "../controllers/files.controller.js";
 
 
 const upload = multer({
@@ -9,9 +9,7 @@ const upload = multer({
 
 const router = Router();
 
-router.post("/upload", upload.single("uploaded_file"), uploadSingleFile);
-router.get("/list", listAllFiles);
-// router.get("/download/:fileId")
-// router.get("/list/:roomId")
+router.post("/", upload.single("uploaded_file"), uploadFiles);
+router.get("/", listFiles);
 
 export default router;

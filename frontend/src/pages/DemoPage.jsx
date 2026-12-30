@@ -6,7 +6,7 @@ export default function HomePage() {
   const [files, setFiles] = useState([]);
 
   async function fetchFiles() {
-    const res = await fetch(`${API_BASE}/list/`);
+    const res = await fetch(`${API_BASE}`);
     const data = await res.json();
     setFiles(Array.isArray(data) ? data : data.files || []);
   }
@@ -19,7 +19,7 @@ export default function HomePage() {
     e.preventDefault();
     const formData = new FormData(e.target);
 
-    await fetch(`${API_BASE}/upload`, {
+    await fetch(`${API_BASE}`, {
       method: "POST",
       body: formData,
     });
