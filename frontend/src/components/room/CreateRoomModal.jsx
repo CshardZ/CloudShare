@@ -5,7 +5,7 @@ export default function CreateRoomModal({ isOpen, onClose, onSubmit }) {
     const [roomName, setRoomName] = useState("");
     const [roomPassword, setRoomPassword] = useState("");
 
-    function handleSubmit(e) {
+    function handleSubmit(e) { // make this arrow func - and learn why the preventDefault() is required here.
         e.preventDefault();
         if (!roomName.trim() || !roomPassword.trim()) return;
         onSubmit?.({ roomName: roomName.trim(), roomPassword });

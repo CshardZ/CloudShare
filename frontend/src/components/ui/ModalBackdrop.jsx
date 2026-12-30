@@ -5,7 +5,7 @@ export default function ModalBackdrop({
     isOpen,
     onClose,
     children,
-    className = "",
+    className = "", // TODO: remove unecessary props - keep this clean
 }) {
     useEffect(() => {
         if (!isOpen) return;
