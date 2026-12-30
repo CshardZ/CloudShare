@@ -3,4 +3,6 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 
-/* :root { } */
+* {
+  box-sizing: border-box;
+}

@@ -1,11 +1,11 @@
-import DemoPage from "./pages/DemoPage"
+import AppRoutes from "./routes/AppRoutes";
 
 
-export default function App() {
+function App() {
   return (
-    <>
-      <h1 className="">App.jsx Container</h1>
-      <DemoPage />
-    </>
-  )
+    <AppRoutes />
+  );
 }
+
+
+export default App;
