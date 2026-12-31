@@ -60,8 +60,8 @@ async function listFiles(req, res) {
     const files = (response.Contents || []).map((item) => ({
       object_key: item.Key,
       size_bytes: item.Size,
-      last_modified: item.LastModified,
-    }));
+      last_modified: item.LastModified, 
+    })); // array of file objects
 
     return res.json({ files });
   } catch (err) {
