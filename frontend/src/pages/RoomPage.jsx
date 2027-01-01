@@ -1,36 +1,45 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router";
+import { useParams } from "react-router"; // for accessing current URL we are in
 import { api } from "../api/client.js";
 
 
 export default function RoomPage() {
-  const location = useLocation();
-  const room = location.state?.room; // state passed to react-router why useNavigate instance: state arg/key/attr
+  const [ room, setRoom ] = useState({});
   const [ files, setFiles ] = useState([]);
 
-  const fetchFiles = async () => {
-    const response = await api.get(`/api/files/?roomId=${room?.roomId}`) // TODO: use params option instead template string to pass param 
+  const { roomId } = useParams();
+
+  // Room page setup
+  useEffect(() => {
+    fetchFiles();
+    fetchRoom();
+  }, []);
+
+
+  async function fetchRoom() {
+    const response = await api.get(`/api/rooms/${roomId}`);
+    setRoom(response.data);
+  }
+
+  async function fetchFiles() {
+    const response = await api.get(`/api/files/${roomId}`);
     setFiles(response.data.files);
   }
 
-  const handleSubmit = async (e) => {
+  async function handleSubmit(e) {
     e.preventDefault();
     const formData = new FormData(e.target); // e.target is collected form element
     const response = await api.post("/api/files/", formData);
     console.log("Uploaded file", response.data);
     e.target.reset(); // reset the form element and its fields
     fetchFiles();
-    }
+  }
 
-  useEffect(() => {
-    fetchFiles();
-  }, []);
 
   return (
     <main>
-      <h1>{room?.roomName}</h1>
-      <p>Room ID: {room?.roomId}</p>
-      <p>Status: {room?.status}</p>
+      <h1>{room.roomName}</h1>
+      <p>Room ID: {room.roomId}</p>
       
       <hr />
 
