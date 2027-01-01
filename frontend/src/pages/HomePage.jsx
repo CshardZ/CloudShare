@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react";
+import { useNavigate } from "react-router";
 import CreateRoomModal from "../components/room/CreateRoomModal";
 import JoinRoomModal from "../components/room/JoinRoomModal";
 
