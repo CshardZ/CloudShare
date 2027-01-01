@@ -9,7 +9,7 @@ const upload = multer({
 
 const router = Router();
 
-router.post("/", upload.single("uploaded_file"), uploadFiles);
-router.get("/", listFiles);
+router.post("/:roomId", upload.single("uploaded_file"), uploadFiles);
+router.get("/:roomId", listFiles);
 
 export default router;

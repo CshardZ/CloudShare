@@ -29,7 +29,7 @@ export default function RoomPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     const formData = new FormData(e.target); // e.target is collected form element
-    const response = await api.post("/api/files/", formData);
+    const response = await api.post(`/api/files/${room.roomId}`, formData);
     console.log("Uploaded file", response.data);
     e.target.reset(); // reset the form element and its fields
     fetchFiles();
@@ -38,7 +38,13 @@ export default function RoomPage() {
 
   return (
     <main>
-      <h1>{room.roomName}</h1>
+      <h2>Test room ids</h2>
+      <ul>
+        <li>e07d9f03-e584-4e77-961d-99302cf56b0e</li>
+        <li>2c06bcbb-1bfc-40f5-98b5-7f1c9e15604a</li>
+      </ul>
+      <hr />
+      <h1>ROOM NAME: {room.roomName}</h1>
       <p>Room ID: {room.roomId}</p>
       
       <hr />
@@ -53,13 +59,25 @@ export default function RoomPage() {
       <h2>Files inside this room</h2>
       <ul>
         {
-          files.map((file, index) => {
-            return (
-              <li key={index}>
-                {index + 1}. {file.object_key}
-              </li>
-            )
-          })
+          files.length > 0 ? (
+            files.map((file, index) => {
+              return (
+                <li key={index}>
+                  File Number - {index+1}
+                  <ul>
+                    <li>name: {file.filename}</li>
+                    <li>size: {file.size} bytes</li>
+                    <li>uploaded at: {file.createdAt}</li>
+                  </ul>  
+                </li>
+              )
+            })
+          ) : (
+            <>
+              <b>NO FILES in this room - </b>
+              <mark>TRY uploading a file</mark>
+            </>
+          )
         }
       </ul>
     </main>
